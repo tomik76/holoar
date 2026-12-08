@@ -330,7 +330,7 @@ private fun RenderSpatialBrowserWindows(
                 )
             )
 
-            DisposableEffect(mesh {
+            DisposableEffect(mesh) {
                 onDispose {
                     mesh.destroy()
                 }
