@@ -30,6 +30,7 @@ import io.github.sceneview.safeDestroyStream
 import io.github.sceneview.safeDestroyTexture
 import io.github.sceneview.texture.VideoTexture
 import com.holoar.spatial.model.WebInputFocusState
+import android.util.Log
 
 /**
  * Hardware-accelerated offscreen Chromium WebView rendered via VirtualDisplay + Presentation
@@ -75,15 +76,10 @@ class VirtualDisplayWebSurface(
     private val displayManager: DisplayManager =
         context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
 
-    private val virtualDisplay: VirtualDisplay? = displayManager.createVirtualDisplay(
-        "HoloAR-Browser-$windowId",
-        VIRTUAL_WIDTH,
-        VIRTUAL_HEIGHT,
-        VIRTUAL_DPI,
-        surface,
-        DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC
-    )
+private val displayManager: DisplayManager =
+        context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
 
+    private var virtualDisplay: VirtualDisplay? = null
     private var presentation: BrowserPresentation? = null
     private var webView: WebView? = null
     private var isDestroyed = false
@@ -97,14 +93,59 @@ class VirtualDisplayWebSurface(
     }
 
     init {
-        val display = virtualDisplay?.display
-        if (display != null) {
-            presentation = BrowserPresentation(
-                outerContext = context,
-                display = display,
-                initialUrl = initialUrl
-            ).apply { show() }
+        initVirtualDisplayAndPresentation(initialUrl)
+    }
+
+    private fun initVirtualDisplayAndPresentation(initialUrl: String) {
+        val flagCandidates = intArrayOf(
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC or
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION
+        )
+
+        for (flags in flagCandidates) {
+            var candidateVd: VirtualDisplay? = null
+            var candidatePresentation: BrowserPresentation? = null
+            try {
+                candidateVd = displayManager.createVirtualDisplay(
+                    "HoloAR-Browser-$windowId",
+                    VIRTUAL_WIDTH,
+                    VIRTUAL_HEIGHT,
+                    VIRTUAL_DPI,
+                    surface,
+                    flags
+                )
+                val display = candidateVd?.display
+                if (display == null) {
+                    runCatching { candidateVd?.release() }
+                    continue
+                }
+                candidatePresentation = BrowserPresentation(
+                    outerContext = context,
+                    display = display,
+                    initialUrl = initialUrl
+                )
+                candidatePresentation.show()
+                virtualDisplay = candidateVd
+                presentation = candidatePresentation
+                return
+            } catch (t: Throwable) {
+                Log.w(TAG, "VirtualDisplay/Presentation failed for flags=$flags", t)
+                webView?.apply {
+                    stopLoading()
+                    removeJavascriptInterface(WebViewJsBridge.INTERFACE_NAME)
+                    webChromeClient = null
+                    destroy()
+                }
+                webView = null
+                runCatching { candidatePresentation?.dismiss() }
+                runCatching { candidateVd?.release() }
+            }
         }
+        Log.e(TAG, "All VirtualDisplay presentation flag combinations failed for window=$windowId")
     }
 
     fun getAttachedWebView(): WebView? = webView
@@ -317,6 +358,7 @@ addJavascriptInterface(
     }
 
     companion object {
+        private const val TAG = "VirtualDisplayWebSurface"
         const val VIRTUAL_WIDTH = 1280
         const val VIRTUAL_HEIGHT = 720
         const val VIRTUAL_DPI = 220
