@@ -1,5 +1,5 @@
 package com.holoar.spatial
-
+import androidx.compose.ui.platform.LocalResources
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -108,6 +108,7 @@ private fun HoloArRootScreen(
     onRequestArCoreInstall: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     var hasCameraPermission by remember {
@@ -141,7 +142,7 @@ private fun HoloArRootScreen(
                 } else if (!caps.isArCoreSupported) {
                     viewModel.setStudioFallbackActive(
                         isStudio = true,
-                        banner = context.getString(R.string.arcore_install_notice)
+                        banner = resources.getString(R.string.arcore_install_notice)
                     )
                 }
             }
