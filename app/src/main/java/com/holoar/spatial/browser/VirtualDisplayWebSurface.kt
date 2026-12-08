@@ -73,8 +73,7 @@ class VirtualDisplayWebSurface(
         .createVideoInstance(videoTexture, null)
         .apply { setExternalTexture(videoTexture) }
 
-    private val displayManager: DisplayManager =
-        context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+
 
 private val displayManager: DisplayManager =
         context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
