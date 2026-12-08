@@ -1,0 +1,33 @@
+# Built & Gradle
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+gradle-app.setting
+!gradle-wrapper.properties
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+local.properties
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystore / Signing
+*.jks
+*.keystore
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~

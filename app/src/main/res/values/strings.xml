@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HoloAR</string>
+    <string name="hud_mode_interact">Interact</string>
+    <string name="hud_mode_arrange">Move / Arrange</string>
+    <string name="hud_new_browser">New Browser</string>
+    <string name="hud_snap_wall">Wall Snap</string>
+    <string name="hud_level_upright">Level Upright</string>
+    <string name="hud_ar_pro">AR Pro</string>
+    <string name="hud_curvature">Curvature</string>
+    <string name="hud_distance">Distance</string>
+    <string name="hud_scale">Scale</string>
+    <string name="hud_studio_badge">3D Studio Preview</string>
+    <string name="hud_ar_badge">AR Passthrough</string>
+    <string name="hud_window_count">%1$d Windows</string>
+
+    <string name="browser_back">Back</string>
+    <string name="browser_forward">Forward</string>
+    <string name="browser_reload">Reload</string>
+    <string name="browser_stop">Stop</string>
+    <string name="browser_omnibox_hint">Search or enter HTTPS URL…</string>
+    <string name="browser_go">Go</string>
+    <string name="browser_desktop_ua">Desktop UA</string>
+    <string name="browser_mobile_ua">Mobile UA</string>
+    <string name="browser_zoom_in">Zoom In</string>
+    <string name="browser_zoom_out">Zoom Out</string>
+    <string name="browser_mute">Mute Audio</string>
+    <string name="browser_unmute">Unmute Audio</string>
+    <string name="browser_popout_2d">2D Quick View</string>
+    <string name="browser_snap_to_ar">Return to AR</string>
+    <string name="browser_duplicate">Duplicate Window</string>
+    <string name="browser_close">Close Window</string>
+    <string name="browser_bookmarks">Bookmarks</string>
+    <string name="browser_voice_search">Voice Input</string>
+
+    <string name="ar_pro_title">AR Pro Engine &amp; Telemetry</string>
+    <string name="ar_pro_occlusion">Depth Occlusion</string>
+    <string name="ar_pro_occlusion_smooth">Smooth</string>
+    <string name="ar_pro_occlusion_raw">Raw</string>
+    <string name="ar_pro_occlusion_off">Off</string>
+    <string name="ar_pro_depth_heatmap">Depth Heatmap</string>
+    <string name="ar_pro_plane_grid">Holographic Plane Grid</string>
+    <string name="ar_pro_hdr_lighting">Environmental HDR</string>
+    <string name="ar_pro_placement_mode">Placement Mode</string>
+    <string name="ar_pro_mode_world">World-Locked</string>
+    <string name="ar_pro_mode_gaze">Follow-Gaze</string>
+    <string name="ar_pro_mode_wall">Wall-Snapped</string>
+    <string name="ar_pro_tracking_state">Tracking</string>
+    <string name="ar_pro_planes_detected">Planes</string>
+    <string name="ar_pro_depth_support">Depth API</string>
+    <string name="ar_pro_hdr_lux">Ambient Gain</string>
+    <string name="ar_pro_studio_switch">Toggle 3D Studio Preview</string>
+    <string name="ar_pro_reset_workspace">Reset Workspace</string>
+
+    <string name="ime_overlay_title">Spatial Keyboard Bridge</string>
+    <string name="ime_overlay_field_hint">Type into 3D web field…</string>
+    <string name="ime_overlay_send">Send to Page</string>
+    <string name="ime_overlay_close">Dismiss</string>
+    <string name="ime_listening">Listening…</string>
+
+    <string name="perm_title">Spatial Camera &amp; AR Access</string>
+    <string name="perm_rationale">HoloAR uses the camera for ARCore passthrough, 6DoF plane tracking, and real-time depth occlusion. You can also launch in 3D Studio Preview mode without AR.</string>
+    <string name="perm_grant_camera">Enable AR Camera</string>
+    <string name="perm_continue_studio">Launch 3D Studio Preview</string>
+    <string name="arcore_install_notice">ARCore is not installed or unavailable on this device. Running in 3D Spatial Studio Preview.</string>
+</resources>

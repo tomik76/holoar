@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HoloAR</string>
+    <string name="hud_mode_interact">Interakcja</string>
+    <string name="hud_mode_arrange">Przesuń / Układ</string>
+    <string name="hud_new_browser">Nowa przeglądarka</string>
+    <string name="hud_snap_wall">Przyciągnij do ściany</string>
+    <string name="hud_level_upright">Wypoziomuj</string>
+    <string name="hud_ar_pro">AR Pro</string>
+    <string name="hud_curvature">Zakrzywienie</string>
+    <string name="hud_distance">Dystans</string>
+    <string name="hud_scale">Skala</string>
+    <string name="hud_studio_badge">Podgląd Studio 3D</string>
+    <string name="hud_ar_badge">Tryb AR</string>
+    <string name="hud_window_count">Okna: %1$d</string>
+
+    <string name="browser_back">Wstecz</string>
+    <string name="browser_forward">Dalej</string>
+    <string name="browser_reload">Odśwież</string>
+    <string name="browser_stop">Zatrzymaj</string>
+    <string name="browser_omnibox_hint">Szukaj lub wpisz adres HTTPS…</string>
+    <string name="browser_go">Idź</string>
+    <string name="browser_desktop_ua">Tryb Desktop</string>
+    <string name="browser_mobile_ua">Tryb Mobilny</string>
+    <string name="browser_zoom_in">Powiększ</string>
+    <string name="browser_zoom_out">Pomniejsz</string>
+    <string name="browser_mute">Wycisz dźwięk</string>
+    <string name="browser_unmute">Włącz dźwięk</string>
+    <string name="browser_popout_2d">Szybki widok 2D</string>
+    <string name="browser_snap_to_ar">Wróć do AR</string>
+    <string name="browser_duplicate">Duplikuj okno</string>
+    <string name="browser_close">Zamknij okno</string>
+    <string name="browser_bookmarks">Zakładki</string>
+    <string name="browser_voice_search">Wprowadzanie głosowe</string>
+
+    <string name="ar_pro_title">Silnik AR Pro i Telemetria</string>
+    <string name="ar_pro_occlusion">Okluzja głębi</string>
+    <string name="ar_pro_occlusion_smooth">Gładka</string>
+    <string name="ar_pro_occlusion_raw">Surowa</string>
+    <string name="ar_pro_occlusion_off">Wył.</string>
+    <string name="ar_pro_depth_heatmap">Mapa głębi</string>
+    <string name="ar_pro_plane_grid">Siatka płaszczyzn</string>
+    <string name="ar_pro_hdr_lighting">Światło HDR</string>
+    <string name="ar_pro_placement_mode">Tryb kotwiczenia</string>
+    <string name="ar_pro_mode_world">Zablokowane w świecie</string>
+    <string name="ar_pro_mode_gaze">Podążaj za wzrokiem</string>
+    <string name="ar_pro_mode_wall">Przyciągnięte do ściany</string>
+    <string name="ar_pro_tracking_state">Śledzenie</string>
+    <string name="ar_pro_planes_detected">Płaszczyzny</string>
+    <string name="ar_pro_depth_support">Depth API</string>
+    <string name="ar_pro_hdr_lux">Wzmocnienie światła</string>
+    <string name="ar_pro_studio_switch">Przełącz podgląd Studio 3D</string>
+    <string name="ar_pro_reset_workspace">Resetuj przestrzeń</string>
+
+    <string name="ime_overlay_title">Mostek klawiatury przestrzennej</string>
+    <string name="ime_overlay_field_hint">Wpisz tekst do pola 3D…</string>
+    <string name="ime_overlay_send">Wyślij na stronę</string>
+    <string name="ime_overlay_close">Zamknij</string>
+    <string name="ime_listening">Nasłuchiwanie…</string>
+
+    <string name="perm_title">Dostęp do kamery i AR</string>
+    <string name="perm_rationale">HoloAR używa kamery do podglądu ARCore, śledzenia 6DoF oraz okluzji głębi w czasie rzeczywistym. Możesz też uruchomić tryb Podglądu Studio 3D bez AR.</string>
+    <string name="perm_grant_camera">Włącz kamerę AR</string>
+    <string name="perm_continue_studio">Uruchom Studio 3D</string>
+    <string name="arcore_install_notice">ARCore nie jest dostępny na tym urządzeniu. Uruchomiono przestrzenny podgląd Studio 3D.</string>
+</resources>
