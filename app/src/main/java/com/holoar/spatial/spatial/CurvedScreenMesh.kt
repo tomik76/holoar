@@ -243,13 +243,13 @@ class CurvedScreenMesh(
         if (bInst != 0) rm.setLayerMask(bInst, 0xFF, mask)
     }
 
-    fun destroy() {
+fun destroy() {
         if (isDestroyed) return
         isDestroyed = true
         scene.removeEntity(bezelEntity)
         scene.removeEntity(screenEntity)
-        engine.destroy(bezelEntity)
-        engine.destroy(screenEntity)
+        engine.destroyEntity(bezelEntity)
+        engine.destroyEntity(screenEntity)
         EntityManager.get().destroy(bezelEntity)
         EntityManager.get().destroy(screenEntity)
         engine.destroyVertexBuffer(screenVertexBuffer)

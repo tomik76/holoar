@@ -14,6 +14,7 @@ import com.holoar.spatial.model.Vec3
 import com.holoar.spatial.model.WebInputFocusState
 import com.holoar.spatial.spatial.SpatialMath
 import com.holoar.spatial.spatial.SpatialMath.plus
+import com.holoar.spatial.spatial.SpatialMath.minus
 import com.holoar.spatial.spatial.SpatialMath.times
 import com.holoar.spatial.spatial.WorkspacePersistence
 import kotlinx.coroutines.flow.MutableStateFlow

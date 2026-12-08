@@ -23,6 +23,7 @@ import android.webkit.WebViewClient
 import com.google.android.filament.Engine
 import com.google.android.filament.MaterialInstance
 import com.google.android.filament.Stream
+import com.google.android.filament.Texture
 import io.github.sceneview.loaders.MaterialLoader
 import io.github.sceneview.material.setExternalTexture
 import io.github.sceneview.safeDestroyStream
@@ -63,7 +64,7 @@ class VirtualDisplayWebSurface(
         .stream(surfaceTexture)
         .build(engine)
 
-    private val videoTexture: VideoTexture = VideoTexture.Builder()
+   private val videoTexture: Texture = VideoTexture.Builder()
         .stream(stream)
         .build(engine)
 
@@ -236,9 +237,9 @@ class VirtualDisplayWebSurface(
                     mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
                 }
 
-                addJavascriptInterface(
+addJavascriptInterface(
                     WebViewJsBridge(
-                        windowId = windowId,
+                        windowId = this@VirtualDisplayWebSurface.windowId,
                         onInputFocusedCallback = onInputFocused,
                         onInputBlurredCallback = onInputBlurred
                     ),

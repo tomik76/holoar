@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +64,8 @@ import io.github.sceneview.rememberCameraNode
 import io.github.sceneview.rememberEngine
 import io.github.sceneview.rememberMaterialLoader
 import io.github.sceneview.rememberModelLoader
+import io.github.sceneview.ar.rememberARCameraNode
+import io.github.sceneview.rememberScene
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.abs
@@ -142,10 +145,15 @@ fun SpatialSceneHost(
                 )
             }
     ) {
-        if (!useStudioFallback) {
+       if (!useStudioFallback) {
+            val arScene = rememberScene(engine)
+            val arCameraNode = rememberARCameraNode(engine)
+
             ARSceneView(
                 modifier = Modifier.fillMaxSize(),
                 engine = engine,
+                scene = arScene,
+                cameraNode = arCameraNode,
                 modelLoader = modelLoader,
                 materialLoader = materialLoader,
                 planeRenderer = arProSettings.showPlaneGrid,
@@ -170,18 +178,17 @@ fun SpatialSceneHost(
                     updateFollowGazeWindows(
                         windows = currentWindows,
                         arSessionManager = arSessionManager,
-                        camera = activeCameraRef,
+                        camera = arCameraNode.camera,
                         onUpdateWindowPose = onUpdateWindowPose
                     )
-                },
-                onFrame = { _ ->
-                    // Handled declaratively below + session update hook
                 }
             ) {
-                activeCameraRef = cameraNode.camera
+                SideEffect {
+                    activeCameraRef = arCameraNode.camera
+                }
                 RenderSpatialBrowserWindows(
                     engine = engine,
-                    scene = scene,
+                    scene = arScene,
                     materialLoader = materialLoader,
                     windows = currentWindows,
                     activeWindowId = currentActiveId,
@@ -189,6 +196,7 @@ fun SpatialSceneHost(
                 )
             }
         } else {
+            val studioScene = rememberScene(engine)
             val studioCameraNode = rememberCameraNode(engine) {
                 position = io.github.sceneview.math.Position(0f, 0.25f, 0.45f)
             }
@@ -199,6 +207,7 @@ fun SpatialSceneHost(
             SceneView(
                 modifier = Modifier.fillMaxSize(),
                 engine = engine,
+                scene = studioScene,
                 modelLoader = modelLoader,
                 materialLoader = materialLoader,
                 cameraNode = studioCameraNode,
@@ -212,17 +221,19 @@ fun SpatialSceneHost(
                     )
                 }
             ) {
-                activeCameraRef = studioCameraNode.camera
+                SideEffect {
+                    activeCameraRef = studioCameraNode.camera
+                }
 
                 StudioSpatialEnvironment(
                     engine = engine,
-                    scene = scene,
+                    scene = studioScene,
                     materialLoader = materialLoader
                 )
 
                 RenderSpatialBrowserWindows(
                     engine = engine,
-                    scene = scene,
+                    scene = studioScene,
                     materialLoader = materialLoader,
                     windows = currentWindows,
                     activeWindowId = currentActiveId,
@@ -319,7 +330,7 @@ private fun RenderSpatialBrowserWindows(
                 )
             )
 
-            DisposableEffect(window.id) {
+            DisposableEffect(mesh {
                 onDispose {
                     mesh.destroy()
                 }
@@ -406,13 +417,13 @@ private fun StudioSpatialEnvironment(
 
         scene.addEntity(entity)
 
-        onDispose {
+       onDispose {
             scene.removeEntity(lightEntity)
-            engine.destroy(lightEntity)
+            engine.destroyEntity(lightEntity)
             EntityManager.get().destroy(lightEntity)
 
             scene.removeEntity(entity)
-            engine.destroy(entity)
+            engine.destroyEntity(entity)
             EntityManager.get().destroy(entity)
             engine.destroyVertexBuffer(vb)
             engine.destroyIndexBuffer(ib)
